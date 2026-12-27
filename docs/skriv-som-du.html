@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="sv" class="still">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4Z/CPfRT7vxxQS+YNx8bdbsibp9Eeikv8gx7mmT42kA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skriv som du · Kifarkis</title>
+<meta name="description" content="Lär en AI att skriva som du, utifrån dina egna texter. Gratis, utan registrering, och allt körs i din webbläsare.">
+<link rel="canonical" href="https://kifarkis.com/skriv-som-du.html">
+<link rel="alternate" hreflang="sv" href="https://kifarkis.com/skriv-som-du.html">
+<link rel="alternate" hreflang="en" href="https://kifarkis.com/voice-skill-trainer.html">
+<link rel="alternate" hreflang="x-default" href="https://kifarkis.com/voice-skill-trainer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kifarkis">
+<meta property="og:title" content="Skriv som du · Kifarkis">
+<meta property="og:description" content="Lär en AI att skriva som du, utifrån dina egna texter. Gratis, utan registrering, och allt körs i din webbläsare.">
+<meta property="og:url" content="https://kifarkis.com/skriv-som-du.html">
+<meta property="og:image" content="https://kifarkis.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1c1533">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Till innehållet</a>
+<header class="top always" id="top">
+ <a class="logo" href="index.html" aria-label="Kifarkis, startsidan"><svg viewBox="4 3 36 48" aria-hidden="true"><path d="M12 24V16a10 10 0 0 1 20 0v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M8 22h28a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2Zm14 7.500a3.500 3.500 0 0 0-1.600 6.600V42h3.200v-5.900A3.500 3.500 0 0 0 22 29.500Z"/></svg>Kifarkis</a>
+ <nav aria-label="Huvudmeny"><a href="ai-automation.html">AI-automation</a><a href="webb.html">Webb</a><a href="drift.html">Säker drift</a><a href="arbeten.html">Arbeten</a><a href="om.html">Om</a><a href="verktyg.html" aria-current="page">Toolbox</a></nav>
+ <span class="lang"><a href="skriv-som-du.html" lang="sv" hreflang="sv" aria-label="Svenska" aria-current=true>SV</a><a href="voice-skill-trainer.html" lang="en" hreflang="en" aria-label="English">EN</a></span>
+ <a class="btn sun" href="kontakt.html">Boka en genomgång</a>
+ <button class="menu-btn" id="menuBtn" type="button" aria-label="Meny" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu"><a href="ai-automation.html">AI-automation</a><a href="webb.html">Webb</a><a href="drift.html">Säker drift</a><a href="arbeten.html">Arbeten</a><a href="om.html">Om</a><a href="verktyg.html" aria-current="page">Toolbox</a><a href="kontakt.html">Kontakt</a></div>
+<main id="main" class="tool"><div class="toolwrap">
+
+  <div class="page-head">
+    <p class="breadcrumb">
+      <a class="crumb-root" href="verktyg.html">Toolbox</a>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-here">Skriv som du</span>
+    </p>
+    <h1>Skriv som du</h1>
+    <p class="sub">Lär en AI att skriva som du. Klistra in några texter du har skrivit själv och berätta lite om dem, så får du en färdig prompt att klistra in i Claude. Claude går igenom texterna och ger tillbaka en skill, alltså en fil med instruktioner som du kan använda om och om igen. Det fungerar även i ChatGPT, Copilot och Gemini. Allt här körs i din webbläsare.</p>
+  </div>
+
+  <div class="stepper" id="stepper">
+    <div class="step active" data-step="samples"><span class="num">1</span>Texter</div>
+    <div class="step" data-step="voice"><span class="num">2</span>Om dig</div>
+    <div class="step" data-step="prompt"><span class="num">3</span>Din prompt</div>
+  </div>
+
+  <section class="panel" id="panel-samples">
+    <div class="panel-head">
+      <div>
+        <h2>Klistra in dina egna texter</h2>
+        <p class="hint">Minst tre texter som du har skrivit själv. Blanda gärna, till exempel ett mejl, ett meddelande, ett inlägg och ett svar. Ju mer de skiljer sig åt, desto bättre blir resultatet.</p>
+      </div>
+      <span class="statbadge sb-needs" id="sampleBadge">0 av 3 texter</span>
+    </div>
+    <div id="sampleList"></div>
+    <div class="btn-row">
+      <button class="btn-secondary" id="btnAddSample">+ Lägg till en text</button>
+      <span class="input-meta" style="margin:0"><span id="sampleWordCount">0 ord totalt</span></span>
+    </div>
+    <div class="note-restored" id="restoredNote">
+      <span>Dina förra texter är tillbaka.</span>
+      <button class="btn-ghost btn-sm" id="btnDismissRestore">Stäng</button>
+    </div>
+    <div class="note-inferred" id="lengthNote"></div>
+    <div class="validation" id="validation"></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btnBuild">Skapa min prompt</button>
+      <button class="btn-secondary" id="btnExample">Lägg in en exempeltext</button>
+      <button class="btn-ghost" id="btnReset">Börja om</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-voice">
+    <h2>Lite om dig</h2>
+    <p class="hint">Uppgifterna gör resultatet mer ditt eget. Bara namnet behövs, resten gör det bättre.</p>
+    <div class="qblock">
+      <label for="vName">Ditt namn <span style="color:var(--accent)">*</span></label>
+      <input type="text" id="vName" autocomplete="off" placeholder="t.ex. Anna Andersson">
+    </div>
+    <div class="qblock">
+      <label for="vContext">Vad du gör och vem du skriver till, på en rad</label>
+      <input type="text" id="vContext" autocomplete="off" placeholder="t.ex. projektledare som skriver till kunder och kollegor">
+    </div>
+    <div class="qblock">
+      <label for="vFormats">Vad är det för slags texter? (med komma emellan)</label>
+      <input type="text" id="vFormats" autocomplete="off" placeholder="t.ex. mejl, chattmeddelanden, en rapport">
+    </div>
+    <div class="qblock">
+      <label for="vAvoid">Finns det något dina texter alltid ska undvika? (frivilligt)</label>
+      <input type="text" id="vAvoid" autocomplete="off" placeholder="t.ex. modeord, utropstecken">
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btnRebuild">Uppdatera prompten</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-prompt">
+    <div class="panel-head">
+      <div>
+        <h2>Din färdiga prompt</h2>
+        <p class="hint">Hela prompten, med dina texter och uppgifter på plats. Kopiera den och klistra in den i Claude eller en annan AI-assistent. Du kan ändra i den först om du vill.</p>
+      </div>
+      <span class="statbadge sb-improved" id="promptBadge">Klar</span>
+    </div>
+    <textarea id="finalPrompt" class="mono" rows="20"></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" id="btnCopyPrompt">Kopiera prompten</button>
+      <button class="btn-ghost" id="btnResetPrompt">Börja om</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-run">
+    <p class="handoff-eyebrow">Efter den här sidan</p>
+    <h2>Nästa steg: kör den i Claude</h2>
+    <p class="hint">Här är du klar. Resten händer i din egen AI-assistent.</p>
+    <ul class="changes" id="runSteps">
+      <li>Kopiera prompten ovan.</li>
+      <li>Öppna Claude och starta en ny chatt. Det går lika bra i ChatGPT, Copilot eller Gemini.</li>
+      <li>Klistra in prompten och skicka. Assistenten går igenom dina texter och skriver din skill.</li>
+      <li>Spara det du får. Använder du Claude sparar du det som <span class="kbd">SKILL.md</span>, och då kan du ladda upp det som en skill eller lägga det i ett projekt. I andra assistenter sparar du det som en textfil och klistrar in det när texten ska låta som du.</li>
+    </ul>
+    <p class="tryit">Testa sedan: <em>”Använd min skill och skriv ett kort mejl där jag tackar nej till ett möte.”</em> Låter det som du, så fungerar det.</p>
+  </section>
+
+  <p class="tool-note">
+    <svg class="lock" viewBox="0 0 26 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 14V9.5a7 7 0 0 1 14 0V14" stroke="#9C4A2A" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="3" y="14" width="20" height="16" rx="3" fill="#9C4A2A"/><circle cx="13" cy="21" r="2.4" fill="#EFEAE0"/></svg>
+    Allt körs i din webbläsare. Dina texter lämnar inte sidan förrän du själv klistrar in prompten i din AI-assistent.
+  </p>
+</div><div class="toast" id="toast">Copied</div></main>
+<footer>
+ <div class="wrap">
+  <ul><li><a href="ai-automation.html">AI-automation</a></li><li><a href="webb.html">Webb</a></li><li><a href="drift.html">Säker drift</a></li><li><a href="arbeten.html">Arbeten</a></li><li><a href="om.html">Om</a></li><li><a href="verktyg.html">Toolbox</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="privacy.html">Integritet</a></li></ul>
+  <p>Est. 2010, Vellinge, Skåne. <span data-exp>25</span> års erfarenhet.</p>
+  <p>© <span data-year>2026</span> Kifarkis Design &amp; Automation. Design &amp; Animation i Vellinge AB, Vellinge, Sverige.</p>
+ </div>
+</footer>
+<script src="page.js" defer></script>
+<script>
+"use strict";
+
+
+const TRAINER_METHOD = `Jag vill att du går igenom hur jag skriver och gör en skill, en fil med instruktioner som jag kan använda för att få en AI att skriva som jag.
+
+Jag ger dig minst tre texter som jag har skrivit själv, gärna av olika slag (ett mejl, ett inlägg, en artikel, ett svar). Ju mer de skiljer sig åt, desto bättre.
+
+## DIN UPPGIFT
+
+1. Kontrollera att jag har gett dig minst tre texter. Annars ber du om fler innan du fortsätter.
+2. Gå igenom ALLA texterna och leta efter det som återkommer.
+3. Skriv en skill i exakt det markdownformat som står längre ner. Skriv den på samma språk som mina texter.
+4. Väv in de fasta reglerna under "REGLER SOM ALLTID GÄLLER" så att de blir en naturlig del av mitt sätt att skriva och inte ett eget block.
+
+## SÅ GÅR DU IGENOM TEXTERNA
+
+Titta på det här i varje text:
+
+**Uppbyggnad:** Hur börjar jag? Hur slutar jag? Hur långa är styckena? Använder jag rubriker, punktlistor eller löpande text?
+
+**Rytm:** Är meningarna korta, långa eller blandade? Använder jag ofullständiga meningar? Varierar jag längden för att få effekt?
+
+**Ordval:** Är det talspråk eller skriftspråk? Slang? Facktermer? Engelska ord? Låter det som om jag talar med en vän, en elev eller en kollega?
+
+**Personlighet:** Vad kommer fram: humor, omtanke, tyngd, värme, rakhet? Hur hanterar jag oenighet och sådant som är svårt?
+
+**Det jag INTE gör:** Det är lika viktigt. Vilka skiljetecken undviker jag? Vilka uttryck skulle låta falskt från mig? Vilka tonlägen dyker aldrig upp?
+
+**Belägg:** Varje mönster du ser ska ha minst ett ordagrant citat från mina texter. Finns det i två eller fler är det en regel. Finns det bara i en är det en tendens, och då skriver du det.
+
+## REGLER SOM ALLTID GÄLLER
+
+Utöver det du hittar i mina texter ska den färdiga filen ALLTID innehålla reglerna nedan. De kommer inte från mina texter utan gäller all text som skrivs med mitt sätt att skriva. Väv in dem där de hör hemma (Principer, Det jag aldrig gör, Format och språk, Kontrollen), så att filen läses som en helhet och INTE som ett eget block med husregler. Nämn ALDRIG ett bestämt företag. Skriv "organisationen", "företaget" eller "där jag arbetar" och låt sammanhanget avgöra vilket det är.
+
+Reglerna:
+
+1. **Kort från början.** Texten ska vara så kort den kan vara och ändå komplett. Börja med det viktigaste och stryk utfyllnad. (Undantag: skriver jag av naturen utförligt, så respektera det och se kortheten som en riktning och inte som ett tvång. Reglerna nedan gäller ändå.)
+
+2. **Inga spår av AI.** Ta bort det som avslöjar att en maskin har skrivit: tankstreck som paus (använd komma, punkt eller skriv om), uppställningar som "det är inte X, det är Y", modeord (sömlös, robust, kraftfull, banbrytande, navigera, dyka ner i), uppräkningar med tre led som bara är till för balansens skull, tomma övergångar ("Med det sagt", "I slutändan", "Det är värt att notera att") och avslut som bara upprepar det som redan har sagts.
+
+3. **Lägg inte till något jag inte har bett om.** När du förbättrar, redigerar eller skriver ett utkast lägger du inte till nya argument, påståenden, fakta eller delar som jag varken har bett om eller gett dig. Gör det som finns bättre och hitta inte på mer.
+
+4. **Fråga innan det blir långt.** Vid större texter (dokument med flera avsnitt, långa utkast, allt som skulle bli flera sidor) stämmer du av omfattning och upplägg med mig först, så att jag slipper läsa mig igenom en vägg av text.
+
+**Jag bestämmer:** reglerna gäller alltid OM JAG INTE säger något annat just då. Ber jag om en lång och utförlig text, eller säger att AI:n ska skriva utan att fråga, så gäller det för den uppgiften. Skriv ut det tydligt i den färdiga filen, så att den aldrig låser mig.
+
+## FORMAT
+
+Använd exakt den här uppbyggnaden i markdown. Filen ska fungera för sig själv: vem som helst ska kunna klistra in den i en AI, eller ladda upp den som en skill i Claude, och få text som låter som jag.
+
+Filen MÅSTE börja med YAML, före allt annat, exakt så här:
+
+\`\`\`
+---
+name: [mitt-namn-skriver]
+description: Skriv som [mitt namn]. Använd när [mitt namn] skriver, kortar eller skriver om [slags texter], så att resultatet låter som [mitt namn] och inte som en AI.
+---
+\`\`\`
+
+- \`name\` ska vara små bokstäver utan å, ä och ö, med bindestreck och utan mellanslag (t.ex. \`anna-andersson-skriver\`).
+- \`description\` ska säga vad filen gör och när den ska användas, på en eller två meningar.
+- Orden \`name\` och \`description\` ska stå kvar på engelska.
+- Inget får stå före det första \`---\`, inte ens en rubrik eller en tom rad.
+- Rubriken \`# Så skriver [Mitt namn]\` kommer direkt efter det andra \`---\`.
+- Spara den färdiga filen som \`SKILL.md\` (exakt det filnamnet behövs för att ladda upp den som en skill i Claude).
+
+---
+
+# Så skriver [Mitt namn]
+
+Du skriver som [Mitt namn]. [En mening om vad jag gör och vem jag skriver till.]
+
+Filen bygger på texter som [mitt namn] har skrivit: [slags texter]. Principerna nedan har belägg i dem. Se dem som en helhet och inte som en lista att bocka av. Målet är text som jag läser och tänker: "Ja, det där låter som jag."
+
+---
+
+## Kärnan
+
+[Ett stycke. Räkna inte upp egenskaper. Beskriv RELATIONEN mellan mig och den som läser. Är jag en mentor? En jämlike? En expert? En vän? Vad ska läsaren KÄNNA?]
+
+---
+
+## Principer
+
+[Skriv 5 till 8 principer, alla i exakt det här formatet. Minst en ska handla om att skriva kort och om att inte lägga till sådant jag inte har bett om, på mitt sätt.]
+
+### [Nummer]. [Principens namn]
+
+[2 till 3 meningar om vad principen betyder och varför den är viktig i mina texter.]
+
+**Regeln:** [En tydlig mening som en AI kan följa.]
+
+| I stället för | Skriv |
+|---------------|-------|
+| [Det en AI brukar skriva] | [Så skriver jag, citat från mina texter] |
+| [Ett exempel till] | [Min version] |
+
+[Om det behövs: när principen kan böjas och vilka undantag som finns]
+
+---
+
+## Kännetecken
+
+### Så börjar jag
+[Minst tre inledande meningar från mina texter. Beskriv sedan mönstret.]
+
+### Så slutar jag
+[På samma sätt: minst tre avslutande meningar och sedan mönstret.]
+
+### Övergångar
+[De ord och uttryck jag använder för att gå från en tanke till nästa. Hämta dem direkt från texterna.]
+
+### Liknelser och exempel
+[Använder jag liknelser? Vilka? Ge 2 till 3 exempel från mina texter och beskriv mönstret.]
+
+---
+
+## Det jag ALDRIG gör
+
+[Hitta 5 till 10 saker som skulle göra att texten INTE låter som jag. Här ska också regeln "Inga spår av AI" vara med, som sådant jag aldrig gör, med exempel i tabellerna. Skriv varje punkt så här:]
+
+### Aldrig [mönstrets namn]
+
+[En mening om varför det inte låter som jag]
+
+| I stället för | Skriv |
+|---------------|-------|
+| [Fel version] | [Rätt version, som jag skriver] |
+
+[Leta särskilt efter: skiljetecken jag undviker (framför allt tankstreck), utfyllnad, uppställningar jag aldrig använder, tonlägen som inte passar och spår av AI.]
+
+---
+
+## Så ska texterna tas fram
+
+[Ett kort avsnitt på mitt sätt att skriva om det som gäller hur texten tas fram: skriv kort från början, lägg inte till sådant jag inte har bett om och fråga innan det blir en lång text eller en text med flera avsnitt. Skriv sedan tydligt att reglerna gäller om jag inte säger något annat just då, och att det jag säger då alltid går före. Håll det allmänt: "organisationen" eller "där jag arbetar", aldrig ett företagsnamn.]
+
+---
+
+## Format och språk
+
+- **Styckenas längd:** [vanligt antal meningar i ett stycke]
+- **Meningarna:** [korta och raka? långa och flytande? medvetet blandade?]
+- **Talspråk:** [alltid, ibland eller aldrig, och vilka former: nån, sen, ska]
+- **Engelska ord:** [när jag använder dem och när jag väljer svenska]
+- **Rubriker:** [stil: frågor? påståenden? stor bokstav?]
+- **Listor eller löpande text:** [när använder jag punkter och när skriver jag ut det?]
+- **Fet och kursiv stil:** [vad lyfts fram och varför]
+- **Emojier:** [hur ofta, var och vilka, om några]
+- **Längd:** [skriv in att texten ska vara kort från början, eller min egen stil om jag skriver utförligt]
+
+---
+
+## Olika slags texter
+
+| Slags text | Det som alltid gäller | Det som ändras |
+|------------|-----------------------|----------------|
+| Kort svar eller kommentar | [det som alltid gäller] | [längd, djup, hur formellt] |
+| Inlägg i sociala medier | [det som alltid gäller] | [vad som ändras] |
+| Lång artikel eller långt mejl | [det som alltid gäller] | [vad som ändras] |
+| Formella sammanhang | [det som alltid gäller] | [vad som ändras] |
+
+---
+
+## Kontrollen
+
+[Skriv tre konkreta frågor jag kan ställa mig för att se om en text låter som jag. Minst en ska handla om att texten är kort eller fri från spår av AI.]
+
+1. [Första frågan, om det som är mest utmärkande för mig]
+2. [Andra frågan, om det viktigaste jag aldrig gör, även spår av AI]
+3. [Tredje frågan, om hur jag börjar eller slutar]
+
+---
+
+## REGLER FÖR DITT ARBETE
+
+- Tabellerna med "I stället för" och "Skriv" är viktigast. Gör minst 15 exempel sammanlagt. Det är de som får filen att fungera.
+- Hämta ORDAGRANNA uttryck från mina texter som belägg. Skriv inte om dem och hitta inte på.
+- Avsnittet om det jag aldrig gör är lika mycket värt som principerna. En AI faller tillbaka i allmänna mönster om den inte uttryckligen får veta att den ska låta bli.
+- Skriv filen som instruktioner TILL en AI och inte som en rapport OM mig. Använd "Skriv som...", "Aldrig..." och "Alltid...", inte "Skribenten brukar...".
+- Reglerna som alltid gäller ska vara med i varje fil du gör, invävda på ett naturligt sätt och utan företagsnamn.
+- Resultatet ska vara en fil som går att använda om och om igen. Den ska fungera direkt i ett projekt i Claude, i egna instruktioner i ChatGPT eller sparad som SKILL.md.
+- Filen måste börja med YAML-blocket (\`---\`, \`name:\`, \`description:\`, \`---\`) på de allra första raderna, utan något före, och sparas som \`SKILL.md\`, så att den går att ladda upp i Claude utan felmeddelande.`;
+
+const EXAMPLE_SAMPLES = [
+  "Hej, hoppas allt är bra. Jag har tittat på frågan om lagring, och det korta svaret är att det blir billigare än du kanske tror, troligen mellan 200 och 500 kr i månaden beroende på hur mycket vi flyttar. Jag tar fram exakta siffror och skickar dem när jag har testat flytten. Har du frågor under tiden är det bara att höra av dig.",
+  "Hej Anna, tack för att du hörde av dig, och förlåt att jackan kom med en fläck på ärmen. Så ska det inte vara. Jag har redan skickat en ny till dig idag, och du behöver inte skicka tillbaka den första, behåll den eller ge den till någon som kan ha nytta av den. Den nya bör vara hos dig på fredag. Säg till om det är något mer.",
+  "Nytt på menyn i veckan: långbakat lamm med bränd aubergine och mycket vitlök. Vi har bara gjort fyrtio portioner, för fler får inte plats i ugnen, så boka tidigt om du vill ha en. Köket öppnar klockan fem. Vi ses.",
+  "Hej Peter, jag har gått igenom siffrorna för andra kvartalet och allt stämmer, men en sak är värd att nämna. Resekostnaderna är ungefär 30 procent högre än förra kvartalet. Det är inget konstigt om det var mässan, men håll ett öga på det om det blir så varje gång. Jag bifogar sammanställningen med momsen redan uppdelad. Vill du gå igenom någon rad tar vi det gärna på telefon.",
+  "Hej, det här är en påminnelse om din tid hos doktor Lindqvist tisdagen den 14:e klockan 10.30. Ta med en lista över de mediciner du tar just nu. Blir du sjuk innan dess eller behöver byta tid, ring oss på numret nedan så hittar vi något som passar. Ta hand om dig.",
+  "Det är på hösten folk äntligen saktar ner och hinner läsa, så då börjar vi. Idén är enkel: ett ärligt mejl i veckan, ingen nedräkning, inga påhittade sista chanser, bara en bra historia och en länk om du vill ha den. Vi tror att det är så ovanligt nu att det märks. Först får de som redan står på listan det, sedan öppnar vi för alla.",
+  "Hej Markus, jag har tittat på bilderna du skickade. Det droppar från blandaren och inte från röret, så det är ett mindre jobb än du trodde. Jag kan byta insatsen för ungefär 800 kr med delen inräknad, eller hela blandaren om du hellre vill det, och då landar det närmare 2000 med en i mellanklassen. Det tar en timme oavsett. Säg vilket du vill så tar jag med det som behövs.",
+  "Hej alla, en kort uppdatering om nästa vecka. Jag har flyttat inlämningen av uppsatsen till torsdag, för flera av er bad om helgen och det kändes rättvist mot hela gruppen. Kom ihåg att det inte handlar om att låta smart, jag vill se att du verkligen har brottats med argumentet. Ta med frågor till seminariet, även halvfärdiga, det brukar vara de bra.",
+  "Hej alla, här är läget efter morgonens körning. Tre av de fyra proverna ser bra ut, och det fjärde är nästan säkert ett pipetteringsfel och inget verkligt resultat, eftersom dubbelprovet var bra, så det oroar mig inte. Allt är inlagt i det gemensamma arket och det som ska göras om är markerat. Nästa steg är sekvenseringen, och då behöver jag veta hur många prover vi kör åt gången, för det påverkar kostnaden ganska mycket. Om någon kan bekräfta det senast onsdag hinner jag lägga beställningen före helgen.",
+  "För fem år sedan startade jag det här företaget i gästrummet, mest för att jag var trött på att göra ett bra jobb åt folk som inte brydde sig. Jag sa till mig själv att jag hellre tjänar mindre och väljer vilka jag arbetar med än fyller kalendern med uppdrag som dränerar mig. Det visade sig vara rätt. Pengarna kom inte lätt, men jobbet förblev roligt, och kunderna som stannade blev sådana man ser fram emot att höra av. Funderar du på att göra samma sak är mitt enda råd det här: var lika noga med vilka du säger ja till som med vilka du säljer till."
+];
+
+let _samplePool = [];
+function nextExampleSample(){
+  if(_samplePool.length === 0){
+    _samplePool = EXAMPLE_SAMPLES.map((_,i)=>i);
+    for(let i=_samplePool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [_samplePool[i],_samplePool[j]]=[_samplePool[j],_samplePool[i]]; }
+  }
+  return EXAMPLE_SAMPLES[_samplePool.pop()];
+}
+
+const STORAGE_KEY = "kifarkis_voice_skill_trainer_sv_v1";
+const el = id => document.getElementById(id);
+
+let saveTimer = null;
+let sampleCount = 0;
+
+let toastTimer;
+function toast(msg){
+  const t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"),1500);
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>toast("Kopierat")).catch(()=>{
+    const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");toast("Kopierat");}catch(e){toast("Det gick inte att kopiera");}
+    document.body.removeChild(ta);
+  });
+}
+
+function addSample(value){
+  sampleCount++;
+  const n = sampleCount;
+  const wrap = document.createElement("div");
+  wrap.className = "sample-row";
+  wrap.dataset.n = n;
+  wrap.innerHTML =
+    '<div class="sample-head">' +
+      '<span class="small-label" style="margin:0">Text ' + n + '</span>' +
+      '<button class="btn-ghost btn-sm sample-del" title="Ta bort den här texten">Ta bort</button>' +
+    '</div>' +
+    '<textarea class="sample-ta" rows="4" placeholder="Klistra in en text du har skrivit själv." aria-label="Text ' + n + '"></textarea>';
+  el("sampleList").appendChild(wrap);
+  const ta = wrap.querySelector(".sample-ta");
+  if(value) ta.value = value;
+  ta.addEventListener("input", ()=>{ updateSampleMeta(); queueSave(); });
+  wrap.querySelector(".sample-del").addEventListener("click", ()=>{
+    wrap.remove(); renumberSamples(); updateSampleMeta(); queueSave();
+  });
+  updateSampleMeta();
+}
+function renumberSamples(){
+  let i=0;
+  document.querySelectorAll(".sample-row").forEach(r=>{
+    i++; r.querySelector(".small-label").textContent = "Text " + i; r.querySelector(".sample-ta").setAttribute("aria-label", "Text " + i);
+  });
+  sampleCount = i;
+}
+function getSamples(){
+  return Array.from(document.querySelectorAll(".sample-ta"))
+    .map(t=>t.value.trim()).filter(Boolean);
+}
+function updateSampleMeta(){
+  const samples = getSamples();
+  const words = samples.join(" ").trim();
+  const wc = words ? words.split(/\s+/).filter(Boolean).length : 0;
+  el("sampleWordCount").textContent = wc + " ord totalt";
+  const n = samples.length;
+  const badge = el("sampleBadge");
+  badge.textContent = n + " av 3 texter";
+  if(n>=3){ badge.className = "statbadge sb-ready"; }
+  else { badge.className = "statbadge sb-needs"; }
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      samples: getSamples(),
+      name: el("vName").value,
+      context: el("vContext").value,
+      formats: el("vFormats").value,
+      avoid: el("vAvoid").value,
+      prompt: el("finalPrompt").value,
+      ts: Date.now()
+    }));
+  }catch(e){}
+}
+function queueSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(saveState,400); }
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const s = JSON.parse(raw);
+    if(!s || (!s.samples || !s.samples.length) && !s.prompt) return false;
+    el("sampleList").innerHTML=""; sampleCount=0;
+    (s.samples && s.samples.length ? s.samples : ["","",""]).forEach(v=>addSample(v));
+    el("vName").value = s.name || "";
+    el("vContext").value = s.context || "";
+    el("vFormats").value = s.formats || "";
+    el("vAvoid").value = s.avoid || "";
+    if(s.prompt){
+      el("finalPrompt").value = s.prompt;
+      ["panel-voice","panel-prompt","panel-run"].forEach(id=>el(id).classList.remove("hidden"));
+      el("promptBadge").className="statbadge sb-improved";
+      setStep("prompt",["samples","voice"]);
+    }
+    updateSampleMeta();
+    return true;
+  }catch(e){ return false; }
+}
+function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+function slugify(name){
+  return (name||"min").toLowerCase().trim().replace(/[åäàá]/g,"a").replace(/[öøó]/g,"o").replace(/[éèë]/g,"e").replace(/ü/g,"u")
+    .replace(/[^a-z0-9\s-]/g,"").replace(/\s+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"") || "min";
+}
+function buildPrompt(){
+  const samples = getSamples();
+  const name = el("vName").value.trim();
+  const context = el("vContext").value.trim();
+  const formats = el("vFormats").value.trim();
+  const avoid = el("vAvoid").value.trim();
+
+  let lead = "";
+  if(name){ lead += "Jag heter " + name + ".\n"; }
+  if(context){ lead += "Kort om mig: " + context + ".\n"; }
+  if(formats){ lead += "Texterna nedan är: " + formats + ".\n"; }
+  if(avoid){ lead += "Det här ska mina texter alltid undvika: " + avoid + ".\n"; }
+  if(lead){ lead = lead + "\nAnvänd " + (name||"mitt namn") + " där det står [Mitt namn], och " + slugify(name) + "-skriver som name i filen.\n\n"; }
+
+  const exampleBlock = samples.length
+    ? samples.map((s,i)=>"- Text " + (i+1) + ":\n\n" + s).join("\n\n")
+    : "- Text 1: (klistra in här)\n\n- Text 2: (klistra in här)\n\n- Text 3: (klistra in här)";
+
+  return lead + TRAINER_METHOD + "\n\n## MINA TEXTER\n\n" + exampleBlock;
+}
+
+function setStep(active, done){
+  done = done || [];
+  document.querySelectorAll(".step").forEach(s=>{
+    const k = s.dataset.step;
+    s.classList.toggle("active", k===active);
+    s.classList.toggle("done", done.includes(k));
+  });
+}
+
+function showValidation(msg){ const v=el("validation"); v.textContent=msg; v.style.display="block"; }
+function hideValidation(){ el("validation").style.display="none"; }
+
+function checkSampleLength(samples){
+  const note = el("lengthNote");
+  const total = samples.join(" ").trim().split(/\s+/).filter(Boolean).length;
+  const avg = samples.length ? total / samples.length : 0;
+  if(avg < 50){
+    note.textContent = "Dina texter är ganska korta, i snitt " + Math.round(avg) + " ord. Prompten fungerar ändå, men resultatet blir bättre med längre texter, gärna 50 ord eller mer.";
+    note.style.display = "block";
+  } else {
+    note.style.display = "none";
+  }
+}
+
+function runBuild(){
+  const samples = getSamples();
+  if(samples.length < 3){
+    showValidation("Lägg in minst tre texter först. Det behövs några olika för att se vad som återkommer i ditt sätt att skriva.");
+    return;
+  }
+  checkSampleLength(samples);
+  if(!el("vName").value.trim()){
+    ["panel-voice","panel-prompt","panel-run"].forEach(id=>el(id).classList.remove("hidden"));
+    hideValidation();
+    el("finalPrompt").value = buildPrompt();
+    el("promptBadge").className="statbadge sb-improved";
+    setStep("voice",["samples"]);
+    el("vName").focus();
+    el("panel-voice").scrollIntoView({behavior:"smooth",block:"start"});
+    saveState();
+    return;
+  }
+  hideValidation();
+  el("finalPrompt").value = buildPrompt();
+  ["panel-voice","panel-prompt","panel-run"].forEach(id=>el(id).classList.remove("hidden"));
+  el("promptBadge").className="statbadge sb-improved";
+  setStep("prompt",["samples","voice"]);
+  saveState();
+  el("panel-prompt").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function rebuild(){
+  el("finalPrompt").value = buildPrompt();
+  setStep("prompt",["samples","voice"]);
+  saveState();
+  toast("Prompten är uppdaterad");
+  el("panel-prompt").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function fullReset(){
+  el("sampleList").innerHTML=""; sampleCount=0;
+  addSample(""); addSample(""); addSample("");
+  ["vName","vContext","vFormats","vAvoid","finalPrompt"].forEach(id=>el(id).value="");
+  ["panel-voice","panel-prompt","panel-run"].forEach(id=>el(id).classList.add("hidden"));
+  hideValidation();
+  el("lengthNote").style.display="none";
+  el("restoredNote").style.display="none";
+  updateSampleMeta();
+  clearState();
+  setStep("samples");
+  el("panel-samples").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+el("btnAddSample").addEventListener("click", ()=>{ addSample(""); queueSave(); });
+el("btnBuild").addEventListener("click", runBuild);
+el("btnExample").addEventListener("click", ()=>{
+  const empties = Array.from(document.querySelectorAll(".sample-ta")).filter(t=>!t.value.trim());
+  if(empties.length){ empties[0].value = nextExampleSample(); }
+  else { addSample(nextExampleSample()); }
+  updateSampleMeta(); hideValidation(); queueSave();
+});
+el("btnReset").addEventListener("click", fullReset);
+el("btnResetPrompt").addEventListener("click", fullReset);
+el("btnRebuild").addEventListener("click", rebuild);
+el("btnCopyPrompt").addEventListener("click", ()=>{
+  navigator.clipboard.writeText(el("finalPrompt").value).then(()=>{
+    toast("Kopierat, klistra in i Claude");
+    setStep(null,["samples","voice","prompt"]);
+    el("panel-run").scrollIntoView({behavior:"smooth",block:"start"});
+  }).catch(()=>{ copyText(el("finalPrompt").value); });
+});
+el("btnDismissRestore").addEventListener("click", ()=>{ el("restoredNote").style.display="none"; });
+["vName","vContext","vFormats","vAvoid"].forEach(id=> el(id).addEventListener("input", queueSave));
+el("finalPrompt").addEventListener("input", queueSave);
+
+(function(){
+  const header = document.getElementById("header");
+  if(!header) return;
+  const update = ()=> header.classList.toggle("scrolled", window.scrollY > 12);
+  update();
+  window.addEventListener("scroll", update, {passive:true});
+})();
+
+(function(){
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+  if(!btn || !menu) return;
+  function setOpen(open){
+    btn.classList.toggle("open", open);
+    menu.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open?"true":"false");
+    menu.setAttribute("aria-hidden", open?"false":"true");
+  }
+  btn.addEventListener("click", ()=> setOpen(!menu.classList.contains("open")));
+  menu.querySelectorAll("a").forEach(a=> a.addEventListener("click", (e)=>{
+    if(a.getAttribute("href")==="#"){ e.preventDefault(); }
+    setOpen(false);
+  }));
+})();
+
+(function(){
+  const link = document.getElementById("backLink");
+  if(!link) return;
+  link.addEventListener("click",(e)=>{ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); });
+})();
+
+const restored = loadState();
+if(restored){ el("restoredNote").style.display="flex"; }
+else { addSample(""); addSample(""); addSample(""); }
+updateSampleMeta();
+</script>
+</body>
+</html>

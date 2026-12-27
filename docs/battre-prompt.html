@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="sv" class="still">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nSmBFKNC6Co053fpOHfrbZSZ0GWfhc07VsNvkpyh4LI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bättre prompt · Kifarkis</title>
+<meta name="description" content="Gör en snabbt skriven prompt till en tydlig som går att använda igen. Gratis, utan registrering, och allt körs i din webbläsare.">
+<link rel="canonical" href="https://kifarkis.com/battre-prompt.html">
+<link rel="alternate" hreflang="sv" href="https://kifarkis.com/battre-prompt.html">
+<link rel="alternate" hreflang="en" href="https://kifarkis.com/prompt-improver.html">
+<link rel="alternate" hreflang="x-default" href="https://kifarkis.com/prompt-improver.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kifarkis">
+<meta property="og:title" content="Bättre prompt · Kifarkis">
+<meta property="og:description" content="Gör en snabbt skriven prompt till en tydlig som går att använda igen. Gratis, utan registrering, och allt körs i din webbläsare.">
+<meta property="og:url" content="https://kifarkis.com/battre-prompt.html">
+<meta property="og:image" content="https://kifarkis.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#1c1533">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Till innehållet</a>
+<header class="top always" id="top">
+ <a class="logo" href="index.html" aria-label="Kifarkis, startsidan"><svg viewBox="4 3 36 48" aria-hidden="true"><path d="M12 24V16a10 10 0 0 1 20 0v8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M8 22h28a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2Zm14 7.500a3.500 3.500 0 0 0-1.600 6.600V42h3.200v-5.900A3.500 3.500 0 0 0 22 29.500Z"/></svg>Kifarkis</a>
+ <nav aria-label="Huvudmeny"><a href="ai-automation.html">AI-automation</a><a href="webb.html">Webb</a><a href="drift.html">Säker drift</a><a href="arbeten.html">Arbeten</a><a href="om.html">Om</a><a href="verktyg.html" aria-current="page">Toolbox</a></nav>
+ <span class="lang"><a href="battre-prompt.html" lang="sv" hreflang="sv" aria-label="Svenska" aria-current=true>SV</a><a href="prompt-improver.html" lang="en" hreflang="en" aria-label="English">EN</a></span>
+ <a class="btn sun" href="kontakt.html">Boka en genomgång</a>
+ <button class="menu-btn" id="menuBtn" type="button" aria-label="Meny" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu"><a href="ai-automation.html">AI-automation</a><a href="webb.html">Webb</a><a href="drift.html">Säker drift</a><a href="arbeten.html">Arbeten</a><a href="om.html">Om</a><a href="verktyg.html" aria-current="page">Toolbox</a><a href="kontakt.html">Kontakt</a></div>
+<main id="main" class="tool"><div class="toolwrap">
+
+  <div class="page-head">
+    <p class="breadcrumb">
+      <a class="crumb-root" href="verktyg.html">Toolbox</a>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-here">Bättre prompt</span>
+    </p>
+    <h1>Bättre prompt</h1>
+    <p class="sub">Gör en snabbt skriven prompt till en tydlig som går att använda igen. Klistra in det du har, se vad som saknas och få tillbaka en bättre version. Allt körs i din webbläsare.</p>
+  </div>
+
+  <div class="stepper" id="stepper">
+    <div class="step active" data-step="paste"><span class="num">1</span>Klistra in</div>
+    <div class="step" data-step="analyze"><span class="num">2</span>Granska</div>
+    <div class="step" data-step="improve"><span class="num">3</span>Förbättra</div>
+    <div class="step" data-step="refine"><span class="num">4</span>Finslipa</div>
+    <div class="step" data-step="test"><span class="num">5</span>Testa</div>
+  </div>
+
+  <section class="panel" id="panel-paste">
+    <div class="panel-head">
+      <div>
+        <h2>Klistra in din prompt</h2>
+        <p class="hint">Ta en prompt du redan har. Den får vara kort, rörig eller ofullständig.</p>
+      </div>
+      <span class="statbadge sb-needs" id="liveBadge">Saknar struktur</span>
+    </div>
+    <textarea id="inputPrompt" rows="5" placeholder="t.ex. Skriv ett uppföljande mejl efter ett säljsamtal."></textarea>
+    <div class="input-meta"><span id="wordCount">0 ord</span><span id="charCount">0 tecken</span></div>
+    <div class="note-restored" id="restoredNote">
+      <span>Din förra text är tillbaka.</span>
+      <button class="btn-ghost btn-sm" id="btnDismissRestore">Stäng</button>
+    </div>
+    <div class="validation" id="validation"></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btnImprove">Förbättra min prompt</button>
+      <button class="btn-secondary" id="btnExample">Visa ett exempel</button>
+      <button class="btn-ghost" id="btnReset">Börja om</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-analysis">
+    <h2>Snabb granskning</h2>
+    <p class="hint">En enkel lista över vad din prompt redan har och vad som saknas.</p>
+    <div class="checklist" id="checklist"></div>
+    <div class="score-row">
+      <span class="score-head" id="scoreText">Hur komplett den är</span>
+      <span class="meter"><i id="scoreBar" style="width:0%"></i></span>
+      <span class="score-verdict" id="scoreVerdict"></span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-improved">
+    <div class="panel-head">
+      <div>
+        <h2>Din förbättrade prompt</h2>
+        <p class="hint">Ändra det du vill och kopiera den sedan till Claude.</p>
+      </div>
+      <span class="statbadge sb-improved" id="improvedBadge">Förbättrad</span>
+    </div>
+    <textarea id="improvedPrompt" class="mono" rows="22"></textarea>
+    <div class="btn-row">
+      <button class="btn-primary" id="btnCopyImproved">Kopiera prompten</button>
+      <button class="btn-secondary" id="btnCopyMd">Kopiera som Markdown</button>
+      <button class="btn-secondary" id="btnCopyXml">Kopiera som XML</button>
+      <button class="btn-ghost" id="btnResetImproved">Börja om</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-diff">
+    <h2>Före och efter</h2>
+    <p class="hint">Din egen prompt bredvid den nya, så att du ser precis vad som har lagts till.</p>
+    <div class="diff-grid">
+      <div class="diff-col">
+        <p class="small-label"><span class="dot dot-old"></span>Före</p>
+        <div class="diff-box old" id="diffOld"></div>
+      </div>
+      <div class="diff-col">
+        <p class="small-label"><span class="dot dot-new"></span>Efter</p>
+        <div class="diff-box" id="diffNew"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="panel-changed">
+    <h2>Det här ändrades</h2>
+    <p class="hint">Så blev din prompt tydligare.</p>
+    <ul class="changes" id="changesList"></ul>
+  </section>
+
+  <section class="panel hidden" id="panel-refine">
+    <h2>Vill du göra den ännu bättre?</h2>
+    <p class="hint">Frivilligt. Svara på en eller flera frågor, så uppdateras prompten med dina svar.</p>
+    <div id="refineQuestions"></div>
+    <div class="btn-row">
+      <button class="btn-primary" id="btnRefine">Uppdatera med mina svar</button>
+    </div>
+  </section>
+
+  <details class="test hidden" id="panel-test">
+    <summary>Testa den gamla mot den nya <span class="chev">▾</span></summary>
+    <div class="test-body">
+      <p class="hint" style="margin-top:16px">Frivilligt. Kör båda på samma situation och låt en AI välja det bästa svaret utan att veta vilket som är vilket.</p>
+
+      <label class="field-label">Situation att testa på</label>
+      <textarea id="testScenario" rows="3" placeholder="Beskriv en verklig situation. t.ex. Kund: Exempelbolaget AB, mål: kortare introduktion av nya medarbetare, tvekar om: priset, nästa steg: ett försök nästa vecka."></textarea>
+      <div class="btn-row">
+        <button class="btn-secondary btn-sm" id="btnCopyOldTest">Kopiera testet med den gamla</button>
+        <button class="btn-secondary btn-sm" id="btnCopyNewTest">Kopiera testet med den nya</button>
+      </div>
+
+      <div class="test-grid" style="margin-top:20px">
+        <div>
+          <p class="small-label">Svar A</p>
+          <textarea id="outputA" rows="7" placeholder="Klistra in svaret från den ena här."></textarea>
+        </div>
+        <div>
+          <p class="small-label">Svar B</p>
+          <textarea id="outputB" rows="7" placeholder="Klistra in svaret från den andra här."></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary btn-sm" id="btnCopyJudge" disabled>Kopiera prompten som jämför</button>
+      </div>
+      <p class="hint" id="judgeHint" style="margin-top:10px">Klistra in båda svaren ovan först.</p>
+    </div>
+  </details>
+
+  <p class="tool-note">
+    <svg class="lock" viewBox="0 0 26 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 14V9.5a7 7 0 0 1 14 0V14" stroke="#9C4A2A" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="3" y="14" width="20" height="16" rx="3" fill="#9C4A2A"/><circle cx="13" cy="21" r="2.4" fill="#EFEAE0"/></svg>
+    Allt körs i din webbläsare. Inget skickas någonstans.
+  </p>
+</div><div class="toast" id="toast">Copied</div></main>
+<footer>
+ <div class="wrap">
+  <ul><li><a href="ai-automation.html">AI-automation</a></li><li><a href="webb.html">Webb</a></li><li><a href="drift.html">Säker drift</a></li><li><a href="arbeten.html">Arbeten</a></li><li><a href="om.html">Om</a></li><li><a href="verktyg.html">Toolbox</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="privacy.html">Integritet</a></li></ul>
+  <p>Est. 2010, Vellinge, Skåne. <span data-exp>25</span> års erfarenhet.</p>
+  <p>© <span data-year>2026</span> Kifarkis Design &amp; Automation. Design &amp; Animation i Vellinge AB, Vellinge, Sverige.</p>
+ </div>
+</footer>
+<script src="page.js" defer></script>
+<script>
+"use strict";
+
+
+const EXAMPLE = "Skriv ett uppföljande mejl efter ett säljsamtal.";
+const STORAGE_KEY = "kifarkis_prompt_improver_sv_v1";
+
+const el = id => document.getElementById(id);
+const inputPrompt = el("inputPrompt");
+const improvedPrompt = el("improvedPrompt");
+
+let lastAnalysis = null;
+let baseImproved = "";
+let refineQuestionKeys = [];
+let saveTimer = null;
+
+let toastTimer;
+function toast(msg){
+  const t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"),1500);
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>toast("Kopierat")).catch(()=>{
+    const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");toast("Kopierat");}catch(e){toast("Det gick inte att kopiera");}
+    document.body.removeChild(ta);
+  });
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      input: inputPrompt.value,
+      improved: improvedPrompt.value,
+      scenario: el("testScenario").value,
+      ts: Date.now()
+    }));
+  }catch(e){  }
+}
+function queueSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(saveState,400); }
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const s = JSON.parse(raw);
+    if(!s || (!s.input && !s.improved)) return false;
+    inputPrompt.value = s.input || "";
+    el("testScenario").value = s.scenario || "";
+    if(s.improved){
+      improvedPrompt.value = s.improved;
+      if(inputPrompt.value.trim()){
+        runImprove(true);
+        improvedPrompt.value = s.improved;
+        baseImproved = s.improved;
+        renderDiff();
+      }
+    }
+    updateCounts();
+    return true;
+  }catch(e){ return false; }
+}
+function clearState(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+function updateCounts(){
+  const v = inputPrompt.value;
+  const words = v.trim() ? v.trim().split(/\s+/).filter(Boolean).length : 0;
+  el("wordCount").textContent = words + " ord";
+  el("charCount").textContent = v.length + " tecken";
+}
+
+function detectType(p){
+  const t = p.toLowerCase();
+  const has = (...words)=>words.some(w=>t.includes(w));
+  if(has("mejl","e-post","mail ","mailet","uppföljande"," brev till","svar till")) return "email";
+  if(has("blogg","artikel","nyhetsbrev","krönika")) return "article";
+  if(has("sociala medier","linkedin","instagram","facebook","inlägg","bildtext")) return "social";
+  if(has("rapport","analys","sammanfatt","sammanställ","underlag")) return "report";
+  if(has("jämför","fördelar och nackdelar","för- och nackdelar"," eller välja")) return "comparison";
+  if(has("planera"," plan","handlingsplan","strategi","checklista","steg för","process för")) return "plan";
+  if(has(" kod","kodar","skript","python","javascript","sql","bugg","programmera")) return "code";
+  if(has("översätt")) return "translation";
+  return "generic";
+}
+
+const TYPE_PROFILE = {
+  email: {
+    role:"en varm och koncis skribent som låter som en rådgivare man litar på och aldrig som en påstridig säljare",
+    output:"Skriv ett mejl på högst 180 ord. Ta med:\n- Ämnesrad\n- Själva mejlet\n- En tydlig uppmaning om nästa steg",
+    inputs:["Mottagarens namn: {mottagarens namn}","Mottagarens mål: {mål}","Det mottagaren tvekar om: {tveksamhet}","Överenskommet eller önskat nästa steg: {nästa steg}","Det du vill att mottagaren gör: {uppmaning}"],
+    process:["Gå igenom mottagarens mål och tveksamhet","Sammanfatta samtalet med enkla ord","Ge trygghet utan att översälja","Gör nästa steg lätt att säga ja till"],
+    constraints:["Låt inte påstridig.","Använd inga säljfraser.","Hitta inte på uppgifter som inte finns i underlaget."]
+  },
+  article: {
+    role:"en erfaren skribent som gör idéer till tydliga och läsvärda artiklar",
+    output:"Skriv en artikel med tydlig uppbyggnad. Ta med:\n- En rubrik\n- En kort ingress\n- 3 till 5 avsnitt med underrubriker\n- En kort avslutning",
+    inputs:["Ämne: {ämne}","Läsare: {målgrupp}","Det som ska vara med: {huvudpunkter}","Längd i ord: {antal ord}","Tilltal: {tilltal}"],
+    process:["Hitta det viktigaste för läsaren","Gör en disposition","Skriv tydligt och konkret","Stryk det som inte tillför något"],
+    constraints:["Fyll inte ut texten.","Hitta inte på siffror eller citat.","Undvik vaga formuleringar."]
+  },
+  social: {
+    role:"en skarp skribent som skriver inlägg folk stannar upp och läser",
+    output:"Ge 3 förslag på inlägg. För varje förslag:\n- Själva inlägget\n- En inledande rad som fångar intresset\n- 2 till 4 passande hashtaggar",
+    inputs:["Kanal: {kanal}","Ämne eller erbjudande: {ämne}","Målgrupp: {målgrupp}","Tilltal: {tilltal}","Det du vill att läsaren gör: {uppmaning}"],
+    process:["Välj en enda idé att skriva om","Skriv en stark första rad","Håll det kort och anpassat till kanalen","Avsluta med en tydlig uppmaning"],
+    constraints:["Var inte vag eller allmän.","Överdriv inte hashtaggar eller emojier.","Skriv inte längre än vad som passar kanalen."]
+  },
+  report: {
+    role:"en noggrann analytiker som gör ett rörigt underlag till en tydlig sammanfattning att fatta beslut på",
+    output:"Ge en kort rapport med:\n- Den viktigaste slutsatsen på en rad\n- Huvudpunkterna i en kort punktlista\n- En tydlig rekommendation",
+    inputs:["Underlag: {underlag}","Läsare: {målgrupp}","Beslut som ska fattas: {beslut}","Längd: {längd}"],
+    process:["Gå igenom underlaget","Plocka ut det viktigaste","Sätt ihop det till tydliga punkter","Rekommendera ett konkret nästa steg"],
+    constraints:["Hitta inte på fakta eller siffror.","Göm inte slutsatsen.","Undvik vaga formuleringar och utfyllnad."]
+  },
+  comparison: {
+    role:"en opartisk analytiker som ställer alternativ mot varandra så att läsaren kan välja",
+    output:"Ge en tabell med en rad för varje alternativ och en kolumn för varje kriterium, och sedan en rekommendation på en rad.",
+    inputs:["Alternativ att jämföra: {alternativ}","Kriterier som är viktiga: {kriterier}","Läsare: {målgrupp}","Begränsningar eller budget: {begränsningar}"],
+    process:["Ta fram alternativen och kriterierna","Bedöm varje alternativ mot varje kriterium","Skriv ut vad man vinner och förlorar","Rekommendera ett alternativ och förklara varför"],
+    constraints:["Hitta inte på egenskaper som ett alternativ saknar.","Dölj inga nackdelar.","Var inte vag."]
+  },
+  plan: {
+    role:"en praktisk strateg som gör mål till tydliga steg i rätt ordning",
+    output:"Ge en plan steg för steg. För varje steg:\n- Vad som ska göras\n- Vem eller vad som behövs\n- Ungefär hur lång tid det tar",
+    inputs:["Mål: {mål}","Läget idag: {nuläge}","Begränsningar (tid, budget, personer): {begränsningar}","Klart senast: {datum}"],
+    process:["Gör målet tydligt","Dela upp arbetet i steg i rätt ordning","Hitta beroenden och risker","Rekommendera var man ska börja"],
+    constraints:["Gör inte planen krångligare än den behöver vara.","Hoppa inte över beroenden.","Räkna inte med resurser som inte har nämnts."]
+  },
+  code: {
+    role:"en erfaren programmerare som skriver ren, korrekt och väl kommenterad kod",
+    output:"Ge:\n- All kod i ett enda block\n- En kort förklaring av hur den fungerar\n- De antaganden du har gjort",
+    inputs:["Språk och miljö: {språk}","Vad den ska göra: {krav}","Indata och utdata: {in och ut}","Begränsningar (prestanda, stil): {begränsningar}"],
+    process:["Gå igenom kravet och specialfallen","Välj den enklaste lösningen","Skriv koden med tydliga namn och kommentarer","Skriv ner antaganden och hur man testar"],
+    constraints:["Hitta inte på funktioner som kanske inte finns.","Hoppa inte över felhantering.","Lämna inte kravet halvfärdigt."]
+  },
+  translation: {
+    role:"en skicklig översättare som bevarar innebörd, ton och nyanser",
+    output:"Ge bara den översatta texten, i samma format som originalet, och sedan kommentarer om sådant som var tvetydigt.",
+    inputs:["Text att översätta: {text}","Från språk: {från språk}","Till språk: {till språk}","Ton att bevara: {ton}"],
+    process:["Läs hela texten för innebörd och ton","Översätt naturligt och inte ord för ord","Bevara format och avsikt","Markera det som är tvetydigt"],
+    constraints:["Lägg inte till och ta inte bort innebörd.","Översätt inte bokstavligt när det låter onaturligt.","Missa inte kulturella nyanser."]
+  },
+  generic: {
+    role:"en kunnig medarbetare som ger tydliga och konkreta resultat som går att använda direkt",
+    output:"Ge ett tydligt svar med bra uppbyggnad, i det format som passar uppgiften bäst (t.ex. en kort rapport, en lista eller ett utkast).",
+    inputs:["Ämne: {ämne}","Läsare: {målgrupp}","Viktiga uppgifter: {uppgifter}","Önskat format: {format}"],
+    process:["Gå igenom uppgiften och målet med den","Ta reda på vad ett bra resultat måste innehålla","Skriv ett tydligt och konkret svar","Stryk det som är allmänt hållet"],
+    constraints:["Hitta inte på fakta.","Undvik vaga formuleringar och utfyllnad.","Gör inte svaret krångligare än det behöver vara."]
+  }
+};
+
+const TASK_VERBS = ["skriv","skapa","ta fram","sammanfatta","sammanställ","analysera","jämför","granska","förbättra","skriv om","gör","ge","förklara","planera","översätt","designa","bygg","lista","beskriv","utvärdera","rekommendera","föreslå","hjälp"];
+
+
+const DESCRIPTOR_WORDS = ["formell","informell","ledig","vänlig","varm","professionell","koncis",
+  "kort","detaljerad","utförlig","övertygande","teknisk","enkel","artig","personlig","saklig",
+  "säker","ärlig","tydlig","rak","tveksam","skeptisk","upptagen",
+  "brådskande","mjuk","empatisk","djärv","kvick","lekfull"];
+
+const AUDIENCE_WORDS = ["chef","kund","klient","leverantör","investerare","vd","ekonomichef","team","grupp",
+  "utvecklare","ingenjör","nybörjare","expert","student","elev","läsare","användare","styrelse",
+  "rekryterare","kandidat","patient","läkare","forskare","grundare","partner",
+  "ledning","kollega","kollegor","medarbetare","prenumerant","följare","målgrupp"];
+
+const STOPISH = new Set(["en","ett","den","det","de","till","för","av","och","eller","med","om","efter","före","innan",
+  "att","som","denna","detta","skriv","skapa","gör","ge","behöver","vill","hjälp","mig","min","mitt","mina",
+  "din","ditt","vår","vårt","är","vara","på","i","vid","från","någon","något","några","inte","ska","kan","våra","inför","kring","samt","också","alla","allt","bara","mycket","sedan","hur","vad","som","blir","blev","har","hade","till","under","över"]);
+
+const LET = "a-zåäöé0-9";
+function wordRe(w, end){ return new RegExp("(^|[^" + LET + "])" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + (end ? "(?:t|a|e|n|s|en|et|ns|ens|er|r|ar|or|na|erna|rna|arna|orna|ers|ars|are|aren|aste|ast|as|or)?" : "") + "(?![" + LET + "])"); }
+
+function extractSignal(raw){
+  const sig = { entities:[], quoted:[], descriptors:[], audience:[], numbers:[], keywords:[] };
+  const text = raw.trim();
+  if(!text) return sig;
+  const lower = text.toLowerCase();
+
+  const qmatch = text.match(/["“”]([^"“”]{2,60})["“”]/g);
+  if(qmatch) sig.quoted = qmatch.map(q=>q.replace(/["“”']/g,"").trim()).filter(Boolean).slice(0,4);
+
+  const tokens = text.split(/\s+/);
+  tokens.forEach((tok,i)=>{
+    const clean = tok.replace(/[^A-Za-zÅÄÖåäöé0-9&.\-]/g,"").replace(/\.$/,"");
+    if(!clean) return;
+    const isCap = /^[A-ZÅÄÖ][A-Za-zÅÄÖåäöé0-9&.\-]+$/.test(clean);
+    const startsSentence = i===0 || /[.!?]$/.test(tokens[i-1]||"");
+    if(isCap && !startsSentence && clean.length>1 && !DESCRIPTOR_WORDS.includes(clean.toLowerCase())){
+      sig.entities.push(clean);
+    }
+  });
+  sig.entities = [...new Set(sig.entities)].slice(0,6);
+
+  sig.descriptors = DESCRIPTOR_WORDS.filter(w=>wordRe(w,true).test(lower));
+  sig.audience = [...new Set(AUDIENCE_WORDS.map(w=>{ const m = lower.match(wordRe(w,true)); return m ? m[0].replace(/^[^a-zåäöé0-9]/,"") : ""; }).filter(Boolean))];
+
+  const nums = text.match(/(?:(?:under|över|högst|minst|max|cirka|ungefär|upp till)\s)?\d+\s?(?:ord|tecken|alternativ|punkter|steg|meningar|stycken|minuter|min|sidor|förslag|%|procent|kr|kronor|sek|usd|eur)(?![a-zåäö])/gi);
+  if(nums) sig.numbers = [...new Set(nums.map(n=>n.trim()))].slice(0,5);
+
+  const seen = new Set();
+  tokens.forEach(tok=>{
+    const w = tok.toLowerCase().replace(/[^a-zåäöé0-9\-]/g,"");
+    if(w.length<4) return;
+    if(STOPISH.has(w) || TASK_VERBS.includes(w) || DESCRIPTOR_WORDS.some(d=>wordRe(d,true).test(w)) || AUDIENCE_WORDS.some(d=>wordRe(d,true).test(w))) return;
+    if(seen.has(w)) return;
+    seen.add(w); sig.keywords.push(w);
+  });
+  sig.keywords = sig.keywords.slice(0,8);
+
+  return sig;
+}
+
+const CRITERIA = [
+  {key:"task",   name:"Tydlig uppgift"},
+  {key:"role",   name:"Roll"},
+  {key:"purpose",name:"Syfte"},
+  {key:"audience",name:"Målgrupp"},
+  {key:"inputs", name:"Plats för underlag"},
+  {key:"format", name:"Format på svaret"},
+  {key:"tone",   name:"Ton och stil"},
+  {key:"process",name:"Arbetsgång steg för steg"},
+  {key:"constraints",name:"Begränsningar"},
+  {key:"examples",name:"Exempel på bra resultat"},
+  {key:"complete",name:"Helheten"}
+];
+
+function cueHits(t, arr){
+  let n=0; for(const w of arr){ if(wordRe(w.trim(),true).test(t)) n++; }
+  return n;
+}
+
+function analyze(p){
+  const t = p.toLowerCase();
+  const words = p.trim().split(/\s+/).filter(Boolean);
+  const wc = words.length;
+  const has = (...arr)=>arr.some(w=>t.includes(w));
+  const r = {};
+
+  const hasVerb = TASK_VERBS.some(v=>wordRe(v,false).test(t));
+  if(hasVerb) r.task = wc>=10 ? "strong" : "clear";
+  else r.task = wc>=12 ? "clear" : "missing";
+
+  if(/(^|\s)(du är|agera som|i rollen som|som en? (expert|erfaren|specialist))/.test(t) || wordRe("expert",true).test(t) || wordRe("specialist",true).test(t)) r.role="strong";
+  else r.role="missing";
+
+  if(/(^|\s)(så att|för att|eftersom|målet är|syftet|i syfte)(?![a-zåäö])/.test(t)) r.purpose="strong";
+  else r.purpose = wc>=25 ? "clear" : "missing";
+
+  const audHits = cueHits(t, AUDIENCE_WORDS.concat(["riktar sig till","åt en"]));
+  r.audience = audHits>=2 ? "strong" : audHits===1 ? "clear" : "missing";
+
+  if(/[\{\[][^\}\]]+[\}\]]/.test(p)) r.inputs="strong";
+  else if(/(^|\s)(använd följande|baserat på|utifrån|uppgifter:|här är|underlag)/.test(t)) r.inputs="clear";
+  else r.inputs="missing";
+
+  const fmtHits = cueHits(t, ["format","punkt","punktlista","lista","tabell","stycke","steg","ämnesrad","rubrik","avsnitt","json","markdown","checklista","disposition","sammanfattning"]);
+  const fmtLen = /\d+\s?(ord|tecken|meningar|stycken|punkter)(?![a-zåäö])/.test(t);
+  if(fmtHits>=2 || (fmtHits>=1 && fmtLen)) r.format="strong";
+  else if(fmtHits>=1 || fmtLen) r.format="clear";
+  else r.format="missing";
+
+  const toneHits = cueHits(t, ["ton","stil","tilltal"].concat(DESCRIPTOR_WORDS));
+  r.tone = toneHits>=2 ? "strong" : toneHits===1 ? "clear" : "missing";
+
+  if(/(^|\s)(steg|först|sedan|därefter|till sist|1\.|2\.)/.test(t) || /(^|\n)\s*-\s+/.test(p)) r.process="strong";
+  else r.process = wc>=35 ? "clear" : "missing";
+
+  const conHits = cueHits(t, ["inte","undvik","aldrig","utan","endast","bara","högst","minst","uteslut","begränsa"]);
+  r.constraints = conHits>=2 ? "strong" : conHits===1 ? "clear" : "missing";
+
+  if(/(^|\s)(exempel|t\.ex\.|till exempel|så här|som till)/.test(t)) r.examples="strong";
+  else r.examples="missing";
+
+  const vals = ["task","role","purpose","audience","inputs","format","tone","process","constraints","examples"];
+  const pts = vals.reduce((s,k)=> s + (r[k]==="strong"?1:r[k]==="clear"?0.5:0),0);
+  const pct = Math.round((pts/vals.length)*100);
+  r.complete = pct>=70 ? "strong" : pct>=40 ? "clear" : "missing";
+  r._pct = pct;
+  return r;
+}
+
+function badgeFor(status){
+  if(status==="strong") return {cls:"cb-strong",label:"Bra"};
+  if(status==="clear")  return {cls:"cb-clear", label:"Kan bli tydligare"};
+  return {cls:"cb-missing",label:"Saknas"};
+}
+
+function verdictFor(pct){
+  if(pct>=70) return "Bra prompt";
+  if(pct>=40) return "På god väg";
+  return "Saknar struktur";
+}
+
+function renderChecklist(a){
+  const wrap = el("checklist"); wrap.innerHTML="";
+  CRITERIA.forEach(c=>{
+    const b = badgeFor(a[c.key]||"missing");
+    const div = document.createElement("div");
+    div.className="check-item";
+    div.innerHTML = `<span class="name">${c.name}</span><span class="cbadge ${b.cls}">${b.label}</span>`;
+    wrap.appendChild(div);
+  });
+  el("scoreBar").style.width = a._pct + "%";
+  el("scoreText").textContent = "Hur komplett den är: " + a._pct + " %";
+  el("scoreVerdict").textContent = verdictFor(a._pct);
+}
+
+function titleCase(s){ s=s.trim(); return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function deriveTask(p){
+  let s = p.trim().replace(/\s+/g," ");
+  if(!s) return "Utför uppgiften som beskrivs ovan.";
+  if(!/[.!?]$/.test(s)) s += ".";
+  return titleCase(s);
+}
+
+function buildContextFromSignal(raw, sig){
+  const core = raw.trim().replace(/[.\s]+$/,"");
+  let lines = [`Resultatet ska svara direkt på det som efterfrågas: "${core}".`];
+
+  if(sig.entities.length){
+    lines.push(`Återge det här rätt och låt det vara centralt: ${sig.entities.join(", ")}.`);
+  }
+  if(sig.quoted.length){
+    lines.push(`Använd exakt de här formuleringarna: ${sig.quoted.map(q=>`"${q}"`).join(", ")}.`);
+  }
+  if(sig.numbers.length){
+    lines.push(`Håll de angivna gränserna: ${sig.numbers.join(", ")}.`);
+  }
+  lines.push("Fyll i det som står inom klamrar. Ändra det som inte passar.");
+  return lines.join(" ");
+}
+
+function buildImproved(rawPrompt, analysis, answers){
+  answers = answers || {};
+  const type = detectType(rawPrompt);
+  const sig = extractSignal(rawPrompt);
+
+  const isCanonical = rawPrompt.trim().toLowerCase().replace(/[.\s]+$/,"") ===
+                      "skriv ett uppföljande mejl efter ett säljsamtal";
+
+  let prof = JSON.parse(JSON.stringify(TYPE_PROFILE[type]));
+  let role = prof.role;
+  let task = deriveTask(rawPrompt);
+  let context, inputs, process, output, quality, constraints;
+
+  if(isCanonical){
+    role = "en varm och koncis skribent som följer upp säljsamtal och låter som en rådgivare man litar på";
+    task = "Skriv ett uppföljande mejl att skicka efter ett säljsamtal.";
+    context = "Mejlet ska påminna kunden om målet, sammanfatta det nästa steg ni kom överens om, bemöta en trolig tveksamhet och avsluta med en tydlig uppmaning.";
+    inputs = ["Kundens namn: {kundens namn}","Kundens mål: {kundens mål}","Det kunden tvekar om: {tveksamhet}","Överenskommet nästa steg: {nästa steg}","Det du vill att kunden gör: {uppmaning}"];
+    process = ["Gå igenom kundens mål och tveksamhet","Sammanfatta samtalet med enkla ord","Ge kunden trygghet utan att översälja","Gör nästa steg lätt att säga ja till"];
+    output = "Skriv ett mejl på högst 180 ord. Ta med:\n- Ämnesrad\n- Själva mejlet\n- En tydlig uppmaning om nästa steg";
+    quality = "Mejlet ska vara varmt, konkret, kort och klart att skicka.";
+    constraints = ["Låt inte påstridig.","Använd inga säljfraser.","Hitta inte på uppgifter som inte finns i underlaget."];
+  } else {
+    context = buildContextFromSignal(rawPrompt, sig);
+    inputs = prof.inputs.slice();
+
+    const subjectBits = sig.keywords.slice(0,4).join(", ");
+    const firstLabel = (inputs[0]||"").toLowerCase();
+    const isTopicSlot = /^ämne/.test(firstLabel);
+    if(subjectBits && isTopicSlot){
+      inputs = inputs.slice();
+      inputs[0] = inputs[0].replace(/\{[^}]+\}/, subjectBits);
+    }
+    if(sig.entities.length || sig.quoted.length){
+      const specifics = [...sig.entities, ...sig.quoted.map(q=>`"${q}"`)].join(", ");
+      inputs.push("Det här ska vara med: " + specifics);
+    }
+
+    process = prof.process.slice();
+    output = prof.output;
+
+    if(sig.numbers.length){
+      if(/ ord/i.test(sig.numbers.join(" "))) output = output.replace(" på högst 180 ord","");
+      output = output + "\nHåll de här gränserna: " + sig.numbers.join(", ") + ".";
+    }
+
+    quality = "Ett bra svar är konkret, skrivet på enkelt språk, kort och går att använda som det är, med tydliga nästa steg.";
+    constraints = prof.constraints.slice();
+
+    const toneWords = sig.descriptors.filter(d=>!["kort","detaljerad","utförlig"].includes(d));
+    if(toneWords.length && !answers.tone){
+      role = role + ". Tonen är " + toneWords.slice(0,3).join(", ");
+    }
+    if(sig.audience.length && !answers.audience){
+      context += "\n\nMålgrupp: " + sig.audience.slice(0,3).join(", ") + ".";
+    }
+  }
+
+  if(answers.audience){
+    context += "\n\nMålgrupp: " + answers.audience + ".";
+  }
+  if(answers.format){
+    output = answers.format + (/[.!?]$/.test(answers.format)?"":".");
+  }
+  if(answers.tone){
+    role = role + ". Tonen är " + answers.tone.replace(/[.\s]+$/,"");
+  }
+  if(answers.avoid){
+    constraints = constraints.concat("Undvik: " + answers.avoid.replace(/[.\s]+$/,"") + ".");
+  }
+  if(answers.example){
+    answers._exampleText = answers.example;
+  }
+
+  const ex1 = (answers._exampleText) ? answers._exampleText : "Klistra in ett exempel på ett bra resultat här.";
+
+  const md =
+`## Roll
+Du är ${role}.
+
+## Uppgift
+${task}
+
+## Sammanhang
+${context}
+
+## Underlag
+Utgå från det här:
+${inputs.map(i=>"- "+i).join("\n")}
+
+## Arbetsgång
+${process.map(s=>"- "+s).join("\n")}
+
+## Format på svaret
+${output}
+
+## Kvalitetskrav
+${quality}
+
+## Begränsningar
+${constraints.map(c=>"- "+c).join("\n")}
+
+## Exempel (frivilligt)
+<exempel>
+<exempel1>
+${ex1}
+</exempel1>
+<exempel2>
+Klistra in ett till exempel här.
+</exempel2>
+</exempel>`;
+
+  return md;
+}
+
+function improvedToXml(md){
+  const lines = md.split("\n");
+  const sections = [];
+  let cur = null;
+  for(const ln of lines){
+    const m = ln.match(/^##\s+(.+)$/);
+    if(m){ cur = {tag:m[1].trim().toLowerCase().replace(/[åä]/g,"a").replace(/ö/g,"o").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,""), body:[]}; sections.push(cur); }
+    else if(cur){ cur.body.push(ln); }
+  }
+  let out = "<prompt>\n";
+  for(const s of sections){
+    let body = s.body.join("\n").trim();
+    if(s.tag==="exempel_frivilligt"){ out += body + "\n"; continue; }
+    out += `  <${s.tag}>\n${body.split("\n").map(l=>"    "+l).join("\n")}\n  </${s.tag}>\n`;
+  }
+  out += "</prompt>";
+  return out;
+}
+
+function renderDiff(){
+  el("diffOld").textContent = inputPrompt.value.trim() || "(tom)";
+  el("diffNew").textContent = improvedPrompt.value.trim() || "(tom)";
+}
+
+function buildChanges(a, sig){
+  const out = [];
+  if(sig && (sig.entities.length || sig.quoted.length || sig.keywords.length)){
+    out.push("Dina egna uppgifter är med i prompten");
+  }
+  if(a.role!=="strong") out.push("AI:n har fått en roll, så att svaret ges ur rätt perspektiv");
+  if(a.task!=="strong") out.push("Uppgiften är uppdelad i tydliga steg i rätt ordning");
+  if(a.inputs!=="strong") out.push("Det finns platser att fylla i, så att prompten går att använda igen");
+  if(a.format!=="strong") out.push("Formatet på svaret är bestämt");
+  if(a.constraints!=="strong") out.push("Begränsningar minskar risken för allmänna eller felaktiga svar");
+  if(a.examples!=="strong") out.push("Det finns plats för exempel, så att du kan visa vad som är bra");
+  const fillers = [
+    "Prompten har en tydlig uppbyggnad som är lätt att ändra",
+    "Det står vad ett bra svar måste innehålla",
+    "Underlag och instruktioner är skilda åt, så att det är lätt att byta uppgifter"
+  ];
+  let i=0;
+  while(out.length<4 && i<fillers.length){ if(!out.includes(fillers[i])) out.push(fillers[i]); i++; }
+  return out.slice(0,6);
+}
+
+const QUESTION_BANK = {
+  audience:"Vem ska läsa eller använda resultatet?",
+  format:"Vilket format ska resultatet ha? (t.ex. mejl, lista, tabell, rapport)",
+  tone:"Vilken ton ska det ha? (t.ex. varm, formell, kortfattad)",
+  avoid:"Vad ska AI:n undvika?",
+  example:"Har du ett exempel på ett bra resultat? Klistra in det här."
+};
+const QUESTION_ORDER = ["audience","format","tone","avoid","example"];
+
+function buildRefineQuestions(a){
+  const priority = [
+    ["audience", a.audience],
+    ["format",   a.format],
+    ["tone",     a.tone],
+    ["avoid",    a.constraints],
+    ["example",  a.examples]
+  ];
+  const weak = priority.filter(([k,v])=>v!=="strong").map(([k])=>k);
+  let chosen = weak.slice(0,3);
+  for(const k of QUESTION_ORDER){ if(chosen.length>=3) break; if(!chosen.includes(k)) chosen.push(k); }
+  refineQuestionKeys = chosen;
+
+  const wrap = el("refineQuestions"); wrap.innerHTML="";
+  chosen.forEach(k=>{
+    const div=document.createElement("div");
+    div.className="qblock";
+    div.innerHTML = `<label for="ans_${k}">${QUESTION_BANK[k]}</label><input type="text" id="ans_${k}" autocomplete="off" placeholder="Frivilligt">`;
+    wrap.appendChild(div);
+  });
+}
+
+function collectAnswers(){
+  const ans={};
+  refineQuestionKeys.forEach(k=>{
+    const f = el("ans_"+k);
+    if(f && f.value.trim()) ans[k]=f.value.trim();
+  });
+  return ans;
+}
+
+function oldTestPrompt(){
+  const scenario = el("testScenario").value.trim();
+  return inputPrompt.value.trim() + (scenario? "\n\n--- Använd på den här situationen ---\n"+scenario : "");
+}
+function newTestPrompt(){
+  const scenario = el("testScenario").value.trim();
+  return improvedPrompt.value.trim() + (scenario? "\n\n--- Använd på den här situationen ---\n"+scenario : "");
+}
+function judgePrompt(){
+  const a = el("outputA").value.trim();
+  const b = el("outputB").value.trim();
+  return `Du är en opartisk domare som bedömer två svar från en AI. Du vet inte vilken prompt som gav vilket svar. Döm bara efter kvalitet.
+
+Betygsätt varje svar (1 till 5) på:
+- Når målet
+- Konkret
+- Tydligt
+- Användbart
+- Rätt format
+- Klart att använda
+
+--- SVAR A ---
+${a}
+
+--- SVAR B ---
+${b}
+
+Ge mig:
+1. Vinnaren (A eller B)
+2. Varför det vann
+3. Vad som är bättre i det
+4. Vad som fortfarande behöver bli bättre
+5. En rekommendation: använda vinnaren nu eller förbättra den en gång till?
+
+Var konkret och kortfattad.`;
+}
+
+function setStep(active, done){
+  done = done || [];
+  document.querySelectorAll(".step").forEach(s=>{
+    const k = s.dataset.step;
+    s.classList.toggle("active", k===active);
+    s.classList.toggle("done", done.includes(k));
+  });
+}
+
+function showValidation(msg){ const v=el("validation"); v.textContent=msg; v.style.display="block"; }
+function hideValidation(){ el("validation").style.display="none"; }
+
+function runImprove(silent){
+  const raw = inputPrompt.value.trim();
+  if(!raw){
+    showValidation("Klistra in en prompt först.");
+    return;
+  }
+  hideValidation();
+  const a = analyze(raw);
+  lastAnalysis = a;
+  const sig = extractSignal(raw);
+
+  renderChecklist(a);
+
+  baseImproved = buildImproved(raw, a, {});
+  improvedPrompt.value = baseImproved;
+
+  const changes = buildChanges(a, sig);
+  const cl = el("changesList"); cl.innerHTML="";
+  changes.forEach(c=>{ const li=document.createElement("li"); li.textContent=c; cl.appendChild(li); });
+
+  buildRefineQuestions(a);
+  renderDiff();
+
+  ["panel-analysis","panel-improved","panel-diff","panel-changed","panel-refine"].forEach(id=>el(id).classList.remove("hidden"));
+  el("panel-test").classList.remove("hidden");
+
+  el("liveBadge").className="statbadge sb-improved"; el("liveBadge").textContent="Förbättrad";
+
+  const wc = raw.split(/\s+/).filter(Boolean).length;
+  if(wc < 8){
+    showInferredNote("Din prompt var kort, så en del är antaget. Gå igenom det som står inom klamrar och ändra det som inte passar.");
+  } else {
+    hideInferredNote();
+  }
+
+  setStep("improve",["paste","analyze"]);
+  saveState();
+  if(!silent) el("panel-analysis").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showInferredNote(msg){
+  let n = el("inferredNote");
+  if(!n){
+    n=document.createElement("div");
+    n.id="inferredNote"; n.className="note-inferred"; n.style.display="block";
+    el("panel-improved").querySelector("textarea").insertAdjacentElement("afterend", n);
+  }
+  n.textContent = msg; n.style.display="block";
+}
+function hideInferredNote(){ const n=el("inferredNote"); if(n) n.style.display="none"; }
+
+function runRefine(){
+  if(!lastAnalysis) return;
+  const ans = collectAnswers();
+  const raw = inputPrompt.value.trim();
+  baseImproved = buildImproved(raw, lastAnalysis, ans);
+  improvedPrompt.value = baseImproved;
+  renderDiff();
+  setStep("refine",["paste","analyze","improve"]);
+  saveState();
+  toast("Prompten är uppdaterad");
+  el("panel-improved").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function fullReset(){
+  inputPrompt.value="";
+  improvedPrompt.value="";
+  el("testScenario").value=""; el("outputA").value=""; el("outputB").value="";
+  el("refineQuestions").innerHTML="";
+  el("checklist").innerHTML="";
+  el("changesList").innerHTML="";
+  hideValidation(); hideInferredNote();
+  el("restoredNote").style.display="none";
+  lastAnalysis=null; baseImproved="";
+  ["panel-analysis","panel-improved","panel-diff","panel-changed","panel-refine","panel-test"].forEach(id=>el(id).classList.add("hidden"));
+  el("liveBadge").className="statbadge sb-needs"; el("liveBadge").textContent="Saknar struktur";
+  updateJudgeBtn();
+  updateCounts();
+  clearState();
+  setStep("paste");
+  el("panel-paste").scrollIntoView({behavior:"smooth",block:"start"});
+  inputPrompt.focus();
+}
+
+function updateJudgeBtn(){
+  const ready = el("outputA").value.trim() && el("outputB").value.trim();
+  el("btnCopyJudge").disabled = !ready;
+  el("judgeHint").textContent = ready
+    ? "Klart. Kopiera prompten som jämför och klistra in den i Claude."
+    : "Klistra in båda svaren ovan först.";
+}
+
+inputPrompt.addEventListener("input", ()=>{
+  hideValidation();
+  updateCounts();
+  const v = inputPrompt.value.trim();
+  const lb = el("liveBadge");
+  if(!v){ lb.className="statbadge sb-needs"; lb.textContent="Saknar struktur"; }
+  queueSave();
+});
+improvedPrompt.addEventListener("input", queueSave);
+el("testScenario").addEventListener("input", queueSave);
+el("outputA").addEventListener("input", updateJudgeBtn);
+el("outputB").addEventListener("input", updateJudgeBtn);
+
+el("btnImprove").addEventListener("click", ()=>runImprove(false));
+el("btnExample").addEventListener("click", ()=>{ inputPrompt.value=EXAMPLE; hideValidation(); updateCounts(); inputPrompt.focus(); queueSave(); });
+el("btnReset").addEventListener("click", fullReset);
+el("btnResetImproved").addEventListener("click", fullReset);
+el("btnDismissRestore").addEventListener("click", ()=>{ el("restoredNote").style.display="none"; });
+
+el("btnCopyImproved").addEventListener("click", ()=>copyText(improvedPrompt.value));
+el("btnCopyMd").addEventListener("click", ()=>copyText(improvedPrompt.value));
+el("btnCopyXml").addEventListener("click", ()=>copyText(improvedToXml(improvedPrompt.value)));
+el("btnRefine").addEventListener("click", runRefine);
+
+el("btnCopyOldTest").addEventListener("click", ()=>copyText(oldTestPrompt()));
+el("btnCopyNewTest").addEventListener("click", ()=>copyText(newTestPrompt()));
+el("btnCopyJudge").addEventListener("click", ()=>{ if(!el("btnCopyJudge").disabled) copyText(judgePrompt()); });
+
+el("panel-test").addEventListener("toggle", ()=>{
+  if(el("panel-test").open) setStep("test",["paste","analyze","improve","refine"]);
+});
+
+inputPrompt.addEventListener("keydown",(e)=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){ e.preventDefault(); runImprove(false); }
+});
+
+(function(){
+  const header = document.getElementById("header");
+  if(!header) return;
+  const update = ()=> header.classList.toggle("scrolled", window.scrollY > 12);
+  update();
+  window.addEventListener("scroll", update, {passive:true});
+})();
+
+(function(){
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+  if(!btn || !menu) return;
+  function setOpen(open){
+    btn.classList.toggle("open", open);
+    menu.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open?"true":"false");
+    menu.setAttribute("aria-hidden", open?"false":"true");
+  }
+  btn.addEventListener("click", ()=> setOpen(!menu.classList.contains("open")));
+  menu.querySelectorAll("a").forEach(a=> a.addEventListener("click", (e)=>{
+    if(a.getAttribute("href")==="#"){ e.preventDefault(); }
+    setOpen(false);
+  }));
+})();
+
+(function(){
+  const link = document.getElementById("backLink");
+  if(!link) return;
+  link.addEventListener("click",(e)=>{ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); });
+})();
+
+updateJudgeBtn();
+updateCounts();
+const restored = loadState();
+if(restored){ el("restoredNote").style.display="flex"; }
+</script>
+</body>
+</html>
